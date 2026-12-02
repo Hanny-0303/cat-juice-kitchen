@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf4f2">
+  <meta name="description" content="猫咪出了一个果汁谜题。选好水果，调出刚刚好的那一杯！">
+  <title>喵喵榨汁铺 · 调出刚刚好的那杯</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="apple" viewBox="0 0 80 80"><path d="M42 24Q39 11 48 8" fill="none" stroke="#775541" stroke-width="5" stroke-linecap="round"/><path d="M45 17Q58 4 66 15Q55 25 45 17" fill="#77a983"/><path d="M40 27C16 10 5 35 14 56C20 75 31 76 40 70C52 79 67 68 70 48C74 27 57 16 40 27Z" fill="#ee7168" stroke="#cc5e58" stroke-width="2"/><path d="M23 33Q17 40 21 49" fill="none" stroke="#ffb9aa" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="orange" viewBox="0 0 80 80"><path d="M41 19Q43 9 51 7" fill="none" stroke="#826345" stroke-width="4"/><path d="M41 18Q25 2 18 13Q23 24 41 18" fill="#7cae7d"/><circle cx="40" cy="45" r="29" fill="#ffb54d" stroke="#e59a38" stroke-width="2"/><path d="M22 31Q15 41 20 48" fill="none" stroke="#ffe0a0" stroke-width="5" stroke-linecap="round"/><g fill="#e69b3a"><circle cx="52" cy="56" r="1.5"/><circle cx="57" cy="45" r="1.5"/><circle cx="44" cy="64" r="1.5"/></g></symbol>
+    <symbol id="pear" viewBox="0 0 80 80"><path d="M41 19Q39 9 48 6" fill="none" stroke="#826345" stroke-width="4" stroke-linecap="round"/><path d="M44 17Q57 6 64 17Q54 23 44 17" fill="#7ca375"/><path d="M40 19C27 17 29 31 19 44C0 67 25 78 40 75C59 78 78 64 62 44C51 30 54 18 40 19Z" fill="#c3d77c" stroke="#9db55d" stroke-width="2"/><path d="M29 34Q27 43 22 48" fill="none" stroke="#edf2ba" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="strawberry" viewBox="0 0 80 80"><path d="M14 28C5 45 29 73 40 76C51 74 77 42 66 28C55 16 25 16 14 28Z" fill="#f27c95" stroke="#d3607b" stroke-width="2"/><path d="M40 25L21 15L27 29L13 29L32 37L40 29L50 36L67 26L52 27L59 12Z" fill="#78a87d"/><g stroke="#ffe1b0" stroke-width="3" stroke-linecap="round"><path d="M25 43l1 3M40 42v3M54 43l-1 3M33 55l1 3M47 55l-1 3M40 65v2"/></g></symbol>
+    <symbol id="grape" viewBox="0 0 80 80"><path d="M41 19Q37 8 47 5" fill="none" stroke="#826345" stroke-width="4"/><path d="M41 15Q53 2 66 14Q58 26 41 15" fill="#8ab68b"/><g fill="#a18ac5" stroke="#8470ab" stroke-width="2"><circle cx="29" cy="30" r="13"/><circle cx="50" cy="30" r="13"/><circle cx="21" cy="48" r="12"/><circle cx="42" cy="48" r="13"/><circle cx="60" cy="47" r="11"/><circle cx="32" cy="64" r="12"/><circle cx="50" cy="63" r="11"/><circle cx="41" cy="74" r="7"/></g><path d="M24 24l3-2M46 24l3-2M35 43l3-2" stroke="#d8c8ed" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="pineapple" viewBox="0 0 80 80"><path d="M40 31L20 9L37 17L40 2L46 17L64 8L52 32" fill="#79a47b" stroke="#64906b" stroke-width="2"/><rect x="18" y="26" width="45" height="51" rx="20" fill="#eac358" stroke="#cda347" stroke-width="2"/><path d="M23 33l34 34M20 47l28 28M33 28l29 29M57 32L24 66M62 44L32 76M44 28L18 54" stroke="#d6ab45" stroke-width="2"/><path d="M27 38l-2 8" stroke="#fff0ad" stroke-width="4" stroke-linecap="round"/></symbol>
+  </defs></svg>
+  <main class="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">🐾</span><strong>喵喵榨汁铺</strong></div>
+      <div class="header-actions">
+        <span id="level" class="level">第 1 关</span>
+        <button id="music" class="audio" aria-label="背景音乐" aria-pressed="true" title="背景音乐">♫</button>
+        <button id="effects" class="audio" aria-label="动作音效" aria-pressed="true" title="动作音效">♬</button>
+      </div>
+    </header>
+    <section class="stage" aria-label="榨汁操作台">
+      <div class="stage-top">
+        <p id="speech" aria-live="polite"></p>
+        <button id="peek" class="peek" hidden> 偷看猫咪的配方 <span aria-hidden="true">◉</span></button>
+      </div>
+      <div id="scene" class="scene"></div>
+      <div class="cup-labels" aria-hidden="true"><span>猫咪的参考杯</span><span>你的果汁</span></div>
+      <div id="juicePop" class="juice-pop" aria-hidden="true"></div>
+    </section>
+    <section id="basket" class="basket" aria-label="水果筐">
+      <h2>水果筐</h2>
+      <div id="fruitGrid" class="fruit-grid"></div>
+    </section>
+    <section class="tray" aria-label="待榨水果">
+      <div class="tray-top"><h2 id="trayTitle">待榨水果</h2><span id="counter" class="counter"></span></div>
+      <div class="tray-controls">
+        <div id="slots" class="slots"></div>
+        <button id="action" class="primary"></button>
+      </div>
+      <p id="tip" class="tip" aria-live="polite"></p>
+    </section>
+    <div id="outcomePop" class="outcome-pop" aria-hidden="true" hidden>
+      <div class="outcome-card"><span id="outcomeIcon" class="outcome-icon"></span><strong id="outcomeTitle"></strong><span id="outcomeNote" class="outcome-note"></span></div>
+    </div>
+    <div id="welcome" class="welcome">
+      <div><span class="welcome-icon" aria-hidden="true">🐾</span><h1>喵喵榨汁铺</h1><button id="start" class="primary">开始游戏</button></div>
+    </div>
+    <div id="live" class="sr-only" role="status"></div>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
