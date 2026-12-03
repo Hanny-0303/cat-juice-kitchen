@@ -20,7 +20,10 @@
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true">🐾</span><strong>喵喵榨汁铺</strong></div>
       <div class="header-actions">
-        <span id="level" class="level">第 1 关</span>
+        <button id="level" class="level" type="button" aria-label="打开关卡图，当前第 1 关" aria-haspopup="dialog" aria-controls="levelMap">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5 7.5 3l5 2.5 5-2.5v11.5l-5 2.5-5-2.5-5 2.5zM7.5 3v11.5m5-9V17"/></svg>
+          <span id="levelNumber">第 1 关</span>
+        </button>
         <button id="music" class="audio" aria-label="背景音乐" aria-pressed="true" title="背景音乐">♫</button>
         <button id="effects" class="audio" aria-label="动作音效" aria-pressed="true" title="动作音效">♬</button>
       </div>
@@ -38,7 +41,7 @@
       <h2>水果筐</h2>
       <div id="fruitGrid" class="fruit-grid"></div>
     </section>
-    <section class="tray" aria-label="待榨水果">
+    <section class="tray" aria-labelledby="trayTitle">
       <div class="tray-top"><h2 id="trayTitle">待榨水果</h2><span id="counter" class="counter"></span></div>
       <div class="tray-controls">
         <div id="slots" class="slots"></div>
@@ -46,6 +49,16 @@
       </div>
       <p id="tip" class="tip" aria-live="polite"></p>
     </section>
+    <dialog id="levelMap" class="level-map" aria-labelledby="levelMapTitle">
+      <div class="map-header">
+        <div><h2 id="levelMapTitle">关卡图</h2><p id="mapProgress"></p></div>
+        <form method="dialog"><button class="map-close" aria-label="关闭关卡图" autofocus>×</button></form>
+      </div>
+      <ol id="mapTiles" class="map-tiles" role="list"></ol>
+      <div id="mapPager" class="map-pager" hidden>
+        <button id="mapBack" type="button">上一页</button><span id="mapRange" aria-live="polite"></span><button id="mapNext" type="button">下一页</button>
+      </div>
+    </dialog>
     <div id="outcomePop" class="outcome-pop" aria-hidden="true" hidden>
       <div class="outcome-card"><span id="outcomeIcon" class="outcome-icon"></span><strong id="outcomeTitle"></strong><span id="outcomeNote" class="outcome-note"></span></div>
     </div>

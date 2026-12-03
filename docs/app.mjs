@@ -57,6 +57,8 @@ let result = null;
 let outcomeTimer;
 let roundTag = 0;
 let started = false;
+const mapPageSize = 12;
+let mapPage = 0;
 let pickTipSeen = storage.get('picked') === 'yes';
 let pressTipSeen = storage.get('pressed') === 'yes';
 const savedLevel = Number.parseInt(storage.get('level'), 10);
@@ -166,12 +168,36 @@ function buildScene() {
 function paintMood() {
   $('scene').dataset.mood = result ? (result.passed ? 'win' : result.kind) : busy ? 'press' : isPeeking ? 'peek' : 'calm';
 }
+function paintLevelMap() {
+  const endPage = Math.floor((round.level + 2) / mapPageSize);
+  const first = mapPage * mapPageSize + 1;
+  const lock = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6a3 3 0 1 1 6 0v3"/></svg>';
+  $('mapProgress').textContent = `当前在第 ${round.level} 关`;
+  $('mapTiles').innerHTML = Array.from({length:mapPageSize}, (_, i) => {
+    const level = first + i;
+    const current = level === round.level;
+    const cleared = level < round.level || (current && result?.passed);
+    const state = current ? 'current' : cleared ? 'cleared' : 'locked';
+    const label = current ? (cleared ? '当前关 · 已通关' : '当前关') : cleared ? '已通关' : '未解锁';
+    const icon = cleared ? '✓' : current ? '◆' : lock;
+    return `<li class="map-tile" data-state="${state}"${current ? ' aria-current="step"' : ''}>
+      <span class="map-icon" aria-hidden="true">${icon}</span><strong>第 ${level} 关</strong><span class="map-state">${label}</span>
+    </li>`;
+  }).join('');
+  $('mapPager').hidden = endPage === 0;
+  $('mapRange').textContent = `第 ${first}–${first + mapPageSize - 1} 关`;
+  $('mapBack').disabled = mapPage === 0;
+  $('mapNext').disabled = mapPage === endPage;
+}
+
 function render() {
   paintMood();
   const canPick = phase === 'picking';
   const canPress = phase === 'pressing';
-  $('level').textContent = `第 ${round.level} 关`;
-  $('basket').hidden = !canPick;
+  $('levelNumber').textContent = `第 ${round.level} 关`;
+  $('level').setAttribute('aria-label', `打开关卡图，当前第 ${round.level} 关`);
+  for (const fruit of $('fruitGrid').children) fruit.disabled = !canPick;
+  if ($('levelMap').open) paintLevelMap();
   $('peek').hidden = !started || !canPick || round.level >= 7 || peekUsed;
   $('trayTitle').textContent = canPick ? '待榨水果' : canPress ? '逐颗榨汁' : '本杯搭配';
   $('counter').textContent = canPick ? `${selected.length} / ${round.limit}` : `已榨 ${selectionCount()} / ${selected.length}`;
@@ -381,6 +407,19 @@ $('action').addEventListener('click', () => {
     $('slots').querySelector('button:not(:disabled)')?.focus({preventScroll:true});
   }
 });
+$('level').addEventListener('click', () => {
+  if (!started || $('levelMap').open) return;
+  mapPage = Math.floor((round.level - 1) / mapPageSize);
+  paintLevelMap();
+  $('levelMap').showModal();
+});
+for (const [id, step] of [['mapBack', -1], ['mapNext', 1]]) {
+  $(id).addEventListener('click', () => {
+    mapPage += step;
+    paintLevelMap();
+    if ($(id).disabled) $(step > 0 ? 'mapBack' : 'mapNext').focus();
+  });
+}
 $('peek').addEventListener('click', peek);
 for (const key of ['music','effects']) {
   const button = $(key);
